@@ -1,7 +1,8 @@
 import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { extname, join, resolve, sep } from 'node:path';
+import { chromium } from "playwright";
 
 const shots = ['cover', 'map', 'reward', 'end'];
 const game = fileURLToPath(new URL('../game', import.meta.url));
@@ -9,8 +10,6 @@ const output = fileURLToPath(new URL('../screenshots', import.meta.url));
 const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript'};
 
 export async function openGameBrowser() {
-  const module = process.env.PLAYWRIGHT_MODULE;
-  const { chromium } = await import(module ? pathToFileURL(resolve(module)).href : 'playwright');
   const server = createServer(async (request, response) => {
     try {
       const path = new URL(request.url, 'http://localhost').pathname;
