@@ -24,7 +24,7 @@ Run `node scripts/check-game.mjs` for the deterministic gameplay checks. Pass `-
 
 `node main.ts` copies the game and screenshots and builds the dossier under `/output`. Set `MAKEFUN_OUTPUT_DIR` to use a different directory.
 
-`node scripts/screenshot.mjs` regenerates the four JPEGs using Playwright and its cached Chromium. With Playwright installed elsewhere, set `PLAYWRIGHT_MODULE` to its package entry file.
+`node scripts/screenshot.mjs` regenerates the four JPEGs using a locally installed Playwright package and its cached Chromium.
 
 [![make.fun competition](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600.svg)](https://make.fun/c/best-roguelike-deckbuilder-game-20261212-1600)
 [![Competition rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/Mjz66666/roguelike-deckbuilder-entry/rank.svg)](https://make.fun/c/best-roguelike-deckbuilder-game-20261212-1600)
